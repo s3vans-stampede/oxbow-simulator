@@ -300,20 +300,37 @@
     .data-val { color: #ddd; font-size: 11.5px; word-break: break-all; }
     .step-history { font-size: 10.5px; color: #555; margin-top: 4px; font-family: monospace; }
 
-    /* ─── MOBILE CONTROLS TOGGLE BUTTON ─── */
+    /* ─── SETTINGS FAB (mobile only) ─── */
     #ctrl-toggle-btn {
       display: none;
-      position: fixed;
-      bottom: 76px;
+      position: absolute;
+      bottom: 68px;
       right: 14px;
       width: 44px; height: 44px;
-      background: #075E54;
+      background: linear-gradient(135deg, #075E54, #128C7E);
       border: none; border-radius: 50%;
       color: white; font-size: 20px;
-      cursor: pointer; z-index: 150;
-      box-shadow: 0 3px 12px rgba(0,0,0,0.4);
+      cursor: pointer; z-index: 100;
+      box-shadow: 0 3px 14px rgba(0,0,0,0.55);
       align-items: center; justify-content: center;
+      transition: transform 0.15s;
+      -webkit-tap-highlight-color: transparent;
     }
+    #ctrl-toggle-btn:active { transform: scale(0.9); }
+
+    /* ─── SHEET CLOSE BUTTON (mobile only) ─── */
+    #sheet-close-btn {
+      display: none;
+      margin-left: auto;
+      background: none;
+      border: none;
+      color: #666;
+      font-size: 18px;
+      cursor: pointer;
+      padding: 0 2px;
+      line-height: 1;
+    }
+    #sheet-close-btn:hover { color: #25D366; }
 
     /* ─── MOBILE CONTROLS OVERLAY ─── */
     #ctrl-overlay {
@@ -347,17 +364,19 @@
         position: fixed;
         bottom: 0; left: 0; right: 0;
         width: 100%;
-        max-height: 80vh;
+        max-height: 75dvh;
         overflow-y: auto;
         border-radius: 18px 18px 0 0;
         z-index: 170;
         transform: translateY(100%);
         transition: transform 0.28s ease-out;
         top: auto;
+        padding-bottom: env(safe-area-inset-bottom, 12px);
       }
       #demo-controls.open { transform: translateY(0); }
 
       #ctrl-toggle-btn { display: flex; }
+      #sheet-close-btn  { display: block; }
     }
 
     @media (min-width: 768px) {
@@ -385,6 +404,9 @@
 
   <div id="chat-area"></div>
 
+  <!-- Settings FAB — mobile only -->
+  <button id="ctrl-toggle-btn" onclick="toggleControls()" aria-label="Demo settings">⚙</button>
+
   <div id="input-bar">
     <span class="icon-btn">🙂</span>
     <textarea id="text-input" rows="1" placeholder="Type a message" disabled></textarea>
@@ -396,9 +418,8 @@
   </div>
 </div>
 
-<!-- ═══ MOBILE CONTROLS TOGGLE ═══ -->
+<!-- ═══ SETTINGS SHEET BACKDROP ═══ -->
 <div id="ctrl-overlay" onclick="toggleControls(false)"></div>
-<button id="ctrl-toggle-btn" onclick="toggleControls()" title="Demo controls">⚙</button>
 
 <!-- ═══ LIST PICKER ═══ -->
 <div id="list-picker-overlay">
@@ -414,7 +435,7 @@
 
 <!-- ═══ DEMO CONTROLS ═══ -->
 <div id="demo-controls">
-  <h3>⚙ Demo Controls</h3>
+  <h3>⚙ Demo Controls <button id="sheet-close-btn" onclick="toggleControls(false)" aria-label="Close">✕</button></h3>
 
   <div class="ctrl-section">
     <div class="ctrl-label">Machine Serial (QR Code)</div>
